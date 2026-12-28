@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 서랍 네이티브판. 브라우저 엔진 없이 WinForms(GDI) 로만 그린다 — 메모리와 시작 속도 때문. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Seorap</RootNamespace>
+    <AssemblyName>서랍</AssemblyName>
+    <Version>2.0.0</Version>
+    <ApplicationIcon>..\build\icon.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationDefaultFont>Malgun Gothic, 9.75pt</ApplicationDefaultFont>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+
+    <!-- 메모리·속도 -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>ko</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <NoWarn>CA1416;WFO1000;WFO5001;CS8981</NoWarn>
+  </PropertyGroup>
+
+  <!-- 카톡 창의 글을 읽는 화면 읽기 기능(UIAutomationClient)이 이쪽에 들어 있다. 화면은 여전히 WinForms 만 쓴다. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\build\icon.ico" LogicalName="icon.ico" />
+  </ItemGroup>
+
+</Project>

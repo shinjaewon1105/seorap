@@ -1,0 +1,16 @@
+# 내 자료 — 과제·첨부·클래스룸 비밀값. 절대 올리지 않는다.
+data/
+classroom.json
+과목낱말.json
+
+# 만들어지는 것
+bin/
+obj/
+native/app/
+installer/out/
+
+# 이 컴퓨터에만 맞는 것
+*백업*
+*.lnk
+*.log
+.claude/

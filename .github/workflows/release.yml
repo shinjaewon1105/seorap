@@ -1,0 +1,29 @@
+# v2.0.1 같은 태그를 올리면: 시험 → 설치 파일 만들기 → 깔아 보기 → Releases 에 올리기
+name: 설치 파일
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - name: 시험
+        run: sh native/test.sh
+      - name: 설치 파일 만들기
+        run: sh installer/build.sh "${GITHUB_REF_NAME#v}"
+      - name: 깔아 보기
+        timeout-minutes: 5
+        run: sh installer/check.sh --full
+      - name: 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd installer/out && sha256sum seorap-setup.exe | tee sha256.txt
+          gh release create "$GITHUB_REF_NAME" seorap-setup.exe --title "서랍 ${GITHUB_REF_NAME#v}" --notes-file ../release-notes.md
